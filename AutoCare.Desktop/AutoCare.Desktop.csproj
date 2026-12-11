@@ -20,6 +20,7 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
+	  <None Remove="Views\BillingPage.xaml" />
 	  <None Remove="Views\CustomersPage.xaml" />
 	  <None Remove="Views\InventoryPage.xaml" />
 	  <None Remove="Views\LoginPage.xaml" />
@@ -65,6 +66,12 @@
 
 	<ItemGroup>
 		<Folder Include="ViewModels\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Update="Views\BillingPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 
 	<ItemGroup>
