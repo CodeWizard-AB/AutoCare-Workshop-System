@@ -1,0 +1,64 @@
+<Page
+    x:Class="AutoCare.Desktop.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Border
+            Width="400"
+            Padding="32"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="12">
+
+            <StackPanel Spacing="16">
+                <TextBlock
+                    FontSize="28"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Center"
+                    Text="AutoCare" />
+
+                <TextBlock
+                    FontSize="13"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    HorizontalAlignment="Center"
+                    Text="Offline Vehicle Workshop Management" />
+
+                <TextBox
+                    x:Name="UsernameBox"
+                    Header="Username"
+                    PlaceholderText="e.g. admin, manager, reception, mechanic" />
+
+                <PasswordBox
+                    x:Name="PasswordBox"
+                    Header="Password"
+                    PlaceholderText="Enter password"
+                    KeyDown="PasswordBox_KeyDown" />
+
+                <InfoBar
+                    x:Name="ErrorBanner"
+                    IsOpen="False"
+                    Severity="Error"
+                    Title="Login Failed"
+                    Message="Invalid username or password." />
+
+                <Button
+                    Content="Sign In"
+                    Style="{StaticResource AccentButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    Height="40"
+                    Click="LoginButton_Click" />
+
+                <TextBlock
+                    FontSize="11"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                    HorizontalAlignment="Center"
+                    Text="Default Admin: admin / admin123" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

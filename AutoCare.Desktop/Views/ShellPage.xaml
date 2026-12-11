@@ -1,0 +1,30 @@
+<Page
+    x:Class="AutoCare.Desktop.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <NavigationView
+        x:Name="NavView"
+        PaneTitle="AutoCare Workshop"
+        IsBackButtonVisible="Collapsed"
+        IsSettingsVisible="False"
+        SelectionChanged="NavView_SelectionChanged">
+
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Dashboard" Tag="Dashboard" Icon="Home" IsSelected="True" />
+            <NavigationViewItem x:Name="NavCustomers" Content="Customers &amp; Vehicles" Tag="Customers" Icon="People" />
+            <NavigationViewItem x:Name="NavOrders" Content="Service Orders" Tag="ServiceOrders" Icon="Repair" />
+            <NavigationViewItem x:Name="NavInventory" Content="Inventory &amp; Suppliers" Tag="Inventory" Icon="Shop" />
+            <NavigationViewItem x:Name="NavBilling" Content="Billing &amp; Payments" Tag="Billing" Icon="Calculator" />
+            <NavigationViewItem x:Name="NavReports" Content="Reports" Tag="Reports" Icon="FourBars" />
+        </NavigationView.MenuItems>
+
+        <NavigationView.FooterMenuItems>
+            <NavigationViewItem x:Name="NavAdmin" Content="Staff &amp; Backup" Tag="Admin" Icon="Admin" />
+            <NavigationViewItem x:Name="UserBadgeItem" IsEnabled="False" Icon="Contact" />
+            <NavigationViewItem Content="Sign Out" Tag="Logout" Icon="OpenLocal" />
+        </NavigationView.FooterMenuItems>
+
+        <Frame x:Name="ContentFrame" Padding="24" />
+    </NavigationView>
+</Page>

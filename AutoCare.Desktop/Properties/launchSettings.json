@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AutoCare.Desktop (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AutoCare.Desktop (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
