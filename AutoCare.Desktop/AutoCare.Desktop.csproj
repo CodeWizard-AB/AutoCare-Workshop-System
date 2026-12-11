@@ -20,10 +20,13 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
+	  <None Remove="Views\AdminPage.xaml" />
 	  <None Remove="Views\BillingPage.xaml" />
 	  <None Remove="Views\CustomersPage.xaml" />
+	  <None Remove="Views\DashboardPage.xaml" />
 	  <None Remove="Views\InventoryPage.xaml" />
 	  <None Remove="Views\LoginPage.xaml" />
+	  <None Remove="Views\ReportsPage.xaml" />
 	  <None Remove="Views\ServiceOrdersPage.xaml" />
 	  <None Remove="Views\ShellPage.xaml" />
 	</ItemGroup>
@@ -66,6 +69,24 @@
 
 	<ItemGroup>
 		<Folder Include="ViewModels\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Update="Views\AdminPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Update="Views\ReportsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Update="Views\DashboardPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 
 	<ItemGroup>

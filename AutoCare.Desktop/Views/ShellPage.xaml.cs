@@ -34,39 +34,33 @@ public sealed partial class ShellPage : Page
         if (args.SelectedItem is not NavigationViewItem item) return;
 
         var tag = item.Tag?.ToString();
-        if (tag == "Logout")
+        switch (tag)
         {
-            AuthService.Logout();
-            Frame.Navigate(typeof(LoginPage));
-            return;
+            case "Logout":
+                AuthService.Logout();
+                Frame.Navigate(typeof(LoginPage));
+                break;
+            case "Dashboard":
+                ContentFrame.Navigate(typeof(DashboardPage));
+                break;
+            case "Customers":
+                ContentFrame.Navigate(typeof(CustomersPage));
+                break;
+            case "ServiceOrders":
+                ContentFrame.Navigate(typeof(ServiceOrdersPage));
+                break;
+            case "Inventory":
+                ContentFrame.Navigate(typeof(InventoryPage));
+                break;
+            case "Billing":
+                ContentFrame.Navigate(typeof(BillingPage));
+                break;
+            case "Reports":
+                ContentFrame.Navigate(typeof(ReportsPage));
+                break;
+            case "Admin":
+                ContentFrame.Navigate(typeof(AdminPage));
+                break;
         }
-
-        if (tag == "Customers")
-        {
-            ContentFrame.Navigate(typeof(CustomersPage));
-            return;
-        }
-
-        if (tag == "Inventory")
-        {
-            ContentFrame.Navigate(typeof(InventoryPage));
-            return;
-        }
-
-        if (tag == "ServiceOrders")
-        {
-            ContentFrame.Navigate(typeof(ServiceOrdersPage));
-            return;
-        }
-
-        if (tag == "Billing")
-        {
-            ContentFrame.Navigate(typeof(BillingPage));
-            return;
-        }
-
-        // We will plug each module's page into this switch as we build them!
-        // For now, display a clean placeholder page so every tab works immediately.
-        ContentFrame.Navigate(typeof(MainPage), tag);
     }
 }
