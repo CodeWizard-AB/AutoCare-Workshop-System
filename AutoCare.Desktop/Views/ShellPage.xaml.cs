@@ -47,6 +47,18 @@ public sealed partial class ShellPage : Page
             return;
         }
 
+        if (tag == "Inventory")
+        {
+            ContentFrame.Navigate(typeof(InventoryPage));
+            return;
+        }
+
+        if (tag == "ServiceOrders")
+        {
+            ContentFrame.Navigate(typeof(ServiceOrdersPage));
+            return;
+        }
+
         // We will plug each module's page into this switch as we build them!
         // For now, display a clean placeholder page so every tab works immediately.
         ContentFrame.Navigate(typeof(MainPage), tag);

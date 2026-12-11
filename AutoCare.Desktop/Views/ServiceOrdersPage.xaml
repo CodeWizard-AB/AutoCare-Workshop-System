@@ -1,0 +1,191 @@
+<Page
+    x:Class="AutoCare.Desktop.Views.ServiceOrdersPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:AutoCare.Desktop.Models">
+
+    <Grid RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header & Status Filter -->
+        <Grid Grid.Row="0" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Service Orders (Job Cards)" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="Manage inspections, mechanic assignments, labor, and spare parts used" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="13" />
+            </StackPanel>
+
+            <ComboBox
+                x:Name="StatusFilterCombo"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Stretch"
+                SelectedIndex="0"
+                SelectionChanged="StatusFilterCombo_SelectionChanged">
+                <ComboBoxItem Content="All" />
+                <ComboBoxItem Content="Pending" />
+                <ComboBoxItem Content="InProgress" />
+                <ComboBoxItem Content="Completed" />
+                <ComboBoxItem Content="Delivered" />
+            </ComboBox>
+
+            <Button
+                x:Name="NewOrderBtn"
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Style="{StaticResource AccentButtonStyle}"
+                Content="+ New Job Card"
+                Click="NewOrderBtn_Click" />
+        </Grid>
+
+        <InfoBar x:Name="StatusBanner" Grid.Row="1" IsOpen="False" />
+
+        <!-- Master-Detail Job Card Workspace -->
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Column: Job Cards List -->
+            <Border
+                Grid.Column="0"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="8">
+                <ListView x:Name="OrdersListView" SelectionChanged="OrdersListView_SelectionChanged">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ServiceOrder">
+                            <StackPanel Padding="4,8" Spacing="3">
+                                <Grid>
+                                    <TextBlock Text="{x:Bind OrderNumber}" FontWeight="Bold" FontSize="15" />
+                                    <TextBlock Text="{x:Bind Status}" HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="12" />
+                                </Grid>
+                                <TextBlock Text="{x:Bind Vehicle.RegistrationNumber}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind CustomerComplaint}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" MaxLines="1" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <!-- Right Column: Selected Job Card Details -->
+            <Border
+                Grid.Column="1"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20">
+                <Grid>
+                    <TextBlock
+                        x:Name="EmptyStateText"
+                        Text="Select a job card on the left to record inspection notes, update status, or add parts &amp; labor."
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+
+                    <ScrollViewer x:Name="JobDetailPanel" Visibility="Collapsed">
+                        <StackPanel Spacing="16">
+                            <!-- Job Header -->
+                            <Grid>
+                                <StackPanel Spacing="2">
+                                    <TextBlock x:Name="JobTitleText" FontSize="20" FontWeight="Bold" />
+                                    <TextBlock x:Name="JobVehicleCustomerText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <TextBlock x:Name="JobTotalPreviewText" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="18" FontWeight="Bold" />
+                            </Grid>
+
+                            <TextBlock x:Name="ComplaintDisplayText" TextWrapping="Wrap" />
+
+                            <!-- Status, Mechanic Assignment & Inspection Notes -->
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox
+                                    x:Name="JobStatusCombo"
+                                    Grid.Column="0"
+                                    Header="Job Status"
+                                    HorizontalAlignment="Stretch">
+                                    <ComboBoxItem Content="Pending" />
+                                    <ComboBoxItem Content="InProgress" />
+                                    <ComboBoxItem Content="Completed" />
+                                    <ComboBoxItem Content="Delivered" />
+                                </ComboBox>
+
+                                <ComboBox
+                                    x:Name="MechanicAssignCombo"
+                                    Grid.Column="1"
+                                    Header="Assigned Mechanic"
+                                    DisplayMemberPath="FullName"
+                                    HorizontalAlignment="Stretch" />
+                            </Grid>
+
+                            <TextBox
+                                x:Name="InspectionNotesBox"
+                                Header="Inspection &amp; Diagnosis Notes"
+                                PlaceholderText="Record mechanic findings, worn components, or repair notes..."
+                                AcceptsReturn="True"
+                                Height="72" />
+
+                            <Button
+                                Content="Save Inspection &amp; Status"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Click="SaveJobDetailsBtn_Click" />
+
+                            <MenuFlyoutSeparator />
+
+                            <!-- Parts & Labor Line Items -->
+                            <Grid>
+                                <TextBlock Text="Parts Used &amp; Labor Charges" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                                    <Button Content="+ Add Part" Click="AddPartItemBtn_Click" />
+                                    <Button Content="+ Add Labor" Click="AddLaborItemBtn_Click" />
+                                </StackPanel>
+                            </Grid>
+
+                            <ListView x:Name="LineItemsListView" SelectionMode="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ServiceOrderItem">
+                                        <Grid Padding="6,8" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="70" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="100" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{x:Bind ItemType}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontWeight="SemiBold" />
+                                            <TextBlock Grid.Column="1" Text="{x:Bind Description}" />
+                                            <TextBlock Grid.Column="2">
+                                                <Run Text="x" />
+                                                <Run Text="{x:Bind Quantity}" />
+                                            </TextBlock>
+                                            <TextBlock Grid.Column="3" HorizontalAlignment="Right" FontWeight="SemiBold">
+                                                <Run Text="৳ " />
+                                                <Run Text="{x:Bind LineTotal}" />
+                                            </TextBlock>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

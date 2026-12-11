@@ -21,7 +21,9 @@
 	</PropertyGroup>
 	<ItemGroup>
 	  <None Remove="Views\CustomersPage.xaml" />
+	  <None Remove="Views\InventoryPage.xaml" />
 	  <None Remove="Views\LoginPage.xaml" />
+	  <None Remove="Views\ServiceOrdersPage.xaml" />
 	  <None Remove="Views\ShellPage.xaml" />
 	</ItemGroup>
 
@@ -63,6 +65,18 @@
 
 	<ItemGroup>
 		<Folder Include="ViewModels\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Update="Views\ServiceOrdersPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Update="Views\InventoryPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 
 	<ItemGroup>
