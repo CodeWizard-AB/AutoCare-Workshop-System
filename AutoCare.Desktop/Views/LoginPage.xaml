@@ -14,7 +14,7 @@
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="1"
             CornerRadius="12">
-
+    
             <StackPanel Spacing="16">
                 <TextBlock
                     FontSize="28"
@@ -52,6 +52,11 @@
                     HorizontalAlignment="Stretch"
                     Height="40"
                     Click="LoginButton_Click" />
+
+                <HyperlinkButton
+                    Content="New staff member? Register for an account"
+                    HorizontalAlignment="Center"
+                    Click="RegisterLink_Click" />
 
                 <TextBlock
                     FontSize="11"

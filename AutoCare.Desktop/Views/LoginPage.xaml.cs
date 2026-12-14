@@ -30,13 +30,20 @@ public sealed partial class LoginPage : Page
     {
         ErrorBanner.IsOpen = false;
 
-        if (AuthService.Login(UsernameBox.Text, PasswordBox.Password))
+        var (success, message) = AuthService.Login(UsernameBox.Text, PasswordBox.Password);
+        if (success)
         {
             Frame.Navigate(typeof(ShellPage));
         }
         else
         {
+            ErrorBanner.Message = message;
             ErrorBanner.IsOpen = true;
         }
+    }
+
+    private void RegisterLink_Click(object sender, RoutedEventArgs e)
+    {
+        Frame.Navigate(typeof(RegisterPage));
     }
 }

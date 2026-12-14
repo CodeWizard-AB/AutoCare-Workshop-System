@@ -4,42 +4,123 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="using:AutoCare.Desktop.Models">
 
-    <Grid RowSpacing="16">
+    <Grid RowSpacing="14">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <!-- 1. Page Header -->
         <Grid Grid.Row="0">
             <StackPanel>
-                <TextBlock Text="Administrator — Staff &amp; Database Backup" FontSize="24" FontWeight="SemiBold" />
-                <TextBlock Text="Manage workshop user accounts, roles, and local SQL Server database backups" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="13" />
+                <TextBlock Text="Super Admin — Staff Access &amp; System Control" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="Approve pending registrations, update roles/status, create or delete staff, and backup SQL Server" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="13" />
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="8">
-                <Button Content="Backup Database (.bak)" Click="BackupDbBtn_Click" />
-                <Button Style="{StaticResource AccentButtonStyle}" Content="+ Add Staff User" Click="AddUserBtn_Click" />
-            </StackPanel>
+            <Button
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Content="Backup Database (.bak)"
+                Click="BackupDbBtn_Click" />
         </Grid>
 
-        <InfoBar x:Name="StatusBanner" Grid.Row="1" IsOpen="False" />
+        <!-- 2. Action Toolbar (Refresh, Create, Approve/Update, Delete) -->
+        <Grid Grid.Row="1" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="2" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
-            <ListView x:Name="UsersListView" SelectionMode="None">
+            <CheckBox
+                x:Name="PendingOnlyCheck"
+                Grid.Column="0"
+                Content="Show Pending Approvals Only"
+                Checked="PendingOnlyCheck_Changed"
+                Unchecked="PendingOnlyCheck_Changed" />
+
+            <Button
+                x:Name="RefreshBtn"
+                Grid.Column="2"
+                Content="Refresh"
+                Click="RefreshBtn_Click" />
+
+            <Button
+                x:Name="CreateUserBtn"
+                Grid.Column="3"
+                Style="{StaticResource AccentButtonStyle}"
+                Content="+ Create"
+                Click="CreateUserBtn_Click" />
+
+            <Button
+                x:Name="UpdateUserBtn"
+                Grid.Column="4"
+                Content="Approve / Update"
+                IsEnabled="False"
+                Click="UpdateUserBtn_Click" />
+
+            <Button
+                x:Name="DeleteUserBtn"
+                Grid.Column="5"
+                Content="Delete"
+                IsEnabled="False"
+                Click="DeleteUserBtn_Click" />
+        </Grid>
+
+        <!-- 3. Status Notification Banner -->
+        <InfoBar x:Name="StatusBanner" Grid.Row="2" IsOpen="False" />
+
+        <!-- 4. Staff Directory & Approval Table -->
+        <Border
+            Grid.Row="3"
+            Padding="12"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+
+            <ListView
+                x:Name="UsersListView"
+                SelectionMode="Single"
+                SelectionChanged="UsersListView_SelectionChanged">
+
+                <ListView.Header>
+                    <Grid Padding="12,6" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Full Name" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="Username" FontWeight="Bold" />
+                        <TextBlock Grid.Column="2" Text="Role" FontWeight="Bold" />
+                        <TextBlock Grid.Column="3" Text="Phone" FontWeight="Bold" />
+                        <TextBlock Grid.Column="4" Text="Access Status" FontWeight="Bold" />
+                    </Grid>
+                </ListView.Header>
+
                 <ListView.ItemTemplate>
                     <DataTemplate x:DataType="models:User">
-                        <Grid Padding="8,10" ColumnSpacing="16">
+                        <Grid Padding="12,10" ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="130" />
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="150" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="{x:Bind FullName}" FontWeight="SemiBold" />
                             <TextBlock Grid.Column="1" Text="{x:Bind Username}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <TextBlock Grid.Column="2" Text="{x:Bind Role}" FontWeight="SemiBold" />
-                            <TextBlock Grid.Column="3" Text="{x:Bind Phone}" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="3" Text="{x:Bind Phone}" />
+                            <TextBlock Grid.Column="4" Text="{x:Bind IsActive}" FontWeight="Bold" />
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
